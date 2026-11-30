@@ -224,5 +224,9 @@ National Institute of Statistics of Rwanda. (2025). *Agricultural Household Surv
 Oracle. (2026). *Oracle APEX documentation: Visualizing and analyzing data.* https://docs.oracle.com/en/database/oracle/apex/26.1/apxdc/visualizing-and-analyzing-data.html
 
 ---
+## Phase I – Business Process Modeling
+
+- [Business Process Explanation](docs/business_process/business_process_explanation.pdf)
+- [Business Process Diagram (PDF)](docs/business_process/business_process_diagram.pdf)
 
 **Project status:** Phase 0 — Research, data source identification and project proposal.
