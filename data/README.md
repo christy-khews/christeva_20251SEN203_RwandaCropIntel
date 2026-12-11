@@ -7,59 +7,77 @@
 
 ## 1. Purpose of the Data Folder
 
-This folder contains documentation and, where permitted, prepared datasets required for developing the Rwanda Crop Production and Market Intelligence System.
+This folder contains the original agricultural data source, prepared datasets and documentation for developing the Rwanda Crop Production and Market Intelligence System.
 
-The data will support analysis of crop production, cultivated land, fertilizer use, productivity, post-harvest losses and potential marketable crop supply in Rwanda.
+The data supports analysis of crop production, cultivated land, fertilizer use and agricultural performance across Rwanda's districts and seasons.
 
 ## 2. Primary Data Source
 
-**Institution:** National Institute of Statistics of Rwanda (NISR)
+**Institution:** National Institute of Statistics of Rwanda (NISR)  
+**Survey:** Rwanda Seasonal Agricultural Survey (SAS) 2025  
+**Source:** [NISR SAS 2025](https://www.statistics.gov.rw/print/pdf/node/793)  
+**Original file:** `SAS 2025_Annual Tables.xlsx`  
+**Format:** Microsoft Excel (.xlsx)
 
-**Survey:** Rwanda Seasonal Agricultural Survey 2025
+The NISR publication provides agricultural statistics covering Rwanda's districts and agricultural seasons.
 
-**Source link:** https://www.statistics.gov.rw/print/pdf/node/793
+## 3. Available Datasets
 
-The survey is the primary planned source for agricultural statistics covering Rwanda's agricultural seasons.
+### 3.1 Original Dataset
 
-## 3. Required Data
+**File:** `SAS 2025_Annual Tables.xlsx`  
+**Location:** `data/raw/`
 
-The project will identify suitable datasets containing the following information:
+This is the original NISR workbook, preserved as downloaded. It contains published agricultural statistics and serves as the source for the prepared datasets.
 
-| Data category | Required information | Planned use |
-|---|---|---|
-| Geographic information | District and province | Compare agricultural performance by location |
-| Crop information | Crop name and category | Organize crop records |
-| Agricultural seasons | Season A, B and C | Compare seasonal production |
-| Production | Harvested quantities | Analyze crop production |
-| Land use | Cultivated area | Calculate crop yields |
-| Fertilizer use | Fertilizer types and quantities | Analyze fertilizer application |
-| Fertilizer sources | Supplier or source categories | Examine fertilizer sourcing patterns |
-| Fertilizer costs | Recorded application expenditure | Analyze fertilizer costs |
-| Crop utilization | Recorded crop-use categories | Support supply estimation |
-| Post-harvest losses | Loss quantities and causes, where available | Analyze agricultural losses |
+### 3.2 Processed Cultivated Area Dataset
 
-The actual availability of these variables will be confirmed by inspecting the original datasets.
+**File:** `combined_cultivated_area_seasons_A_B_C.xlsx`  
+**Location:** `data/processed/`  
+**Source tables:** NISR SAS 2025 Tables 13, 14 and 15.
 
-## 4. Data Preparation
+This dataset combines cultivated-area statistics for Seasons A, B and C. It contains 90 district-season records, representing 30 districts across three agricultural seasons.
 
-Before importing data into Oracle Database, the following activities will be performed:
+The measurements are expressed in hectares. Crop categories are retained according to the source tables, with differences in category availability between seasons documented.
 
-1. Obtain the relevant datasets from NISR or another documented authorized source.
-2. Inspect the dataset structure, variables and record counts.
-3. Check missing values, duplicate records and inconsistent entries.
-4. Verify measurement units for production, area, fertilizer quantities and costs.
-5. Identify suitable identifiers and relationships between datasets.
-6. Remove personal identifying information and unnecessary fields.
-7. Clean and transform the selected records for database loading.
-8. Document the data preparation process.
+### 3.3 Processed Fertilizer Dataset
 
-## 5. Data Privacy and Usage
+**File:** `fertilizer_tables_SAS2025_combined.xlsx`  
+**Location:** `data/processed/`  
+**Source tables:** NISR SAS 2025 Tables 43–57.
 
-Only data suitable for educational use will be included.
+This workbook organizes fertilizer-related statistics, including:
 
-Personal identifying information will not be stored in the project database or published in this repository.
+- Organic fertilizer use.
+- Inorganic fertilizer use.
+- Sources of inorganic fertilizer.
+- Sources by fertilizer type.
+- Plots using different types of inorganic fertilizer.
 
-The applicable data access and redistribution conditions will be checked before sharing any downloaded dataset.
+These tables represent different measures and observation levels. They must be interpreted separately rather than treated as identical observations.
+
+## 4. Data Characteristics and Limitations
+
+The available NISR annual tables contain published aggregate statistics, mainly organized by district, agricultural season, crop category and fertilizer-related measures.
+
+They are not farm-level microdata. Therefore, they cannot automatically provide individual farm records, farmer identities or farm-specific fertilizer costs.
+
+Some project variables, such as post-harvest losses, crop utilization and potential marketable supply, will only be included if suitable data can be obtained from documented sources.
+
+The 90 cultivated-area records alone do not satisfy the assignment's minimum requirement of 500 raw records. The record count and suitability of the complete source data must be assessed before claiming compliance.
+
+## 5. Preliminary Data Quality Observations
+
+The following issues have been identified during initial inspection:
+
+1. **Missing values:** Some cells are blank or contain dashes. These must not automatically be interpreted as zero.
+2. **Inconsistent labels:** Some crop and land-category names differ between seasonal tables.
+3. **Different observation levels:** Fertilizer tables describe different measures and cannot all be combined into one uniform dataset.
+4. **Variable availability:** Not all crop categories or measurements appear in every season.
+5. **Measurement units:** Units and definitions must be checked before combining or comparing variables.
+6. **Aggregate data:** Published district-level statistics cannot be interpreted as individual farm-level observations.
+
+These issues will be documented and addressed during the data preparation and normalization stages.
 
 ## 6. Planned Folder Structure
 
@@ -67,23 +85,37 @@ The applicable data access and redistribution conditions will be checked before 
 data/
 ├── README.md
 ├── raw/
-│   └── Original authorized datasets
+│   └── SAS 2025_Annual Tables.xlsx
 └── processed/
-    └── Cleaned datasets prepared for Oracle
+    ├── combined_cultivated_area_seasons_A_B_C.xlsx
+    └── fertilizer_tables_SAS2025_combined.xlsx
 ```
 
-## 7. Data Import and Database Integration
+The original workbook is retained in `raw/`, while prepared workbooks are stored in `processed/`.
 
-The selected and cleaned data will be prepared for loading into Oracle Database.
+## 7. Data Preparation and Database Integration
 
-SQL scripts and appropriate data-loading methods will be used to populate the normalized database tables.
+The next stages will include:
 
-Data quality checks will be performed after loading to confirm record counts, relationships and data consistency.
+1. Inspecting the original and prepared workbooks.
+2. Recording dataset dimensions, columns and record counts.
+3. Identifying entities, attributes and relationships.
+4. Identifying repeating groups and resolving many-to-many relationships.
+5. Performing normalization from UNF through 1NF and 2NF to 3NF.
+6. Mapping source fields to the proposed database tables.
+7. Preparing the logical ERD and data dictionary.
+8. Planning data cleaning, transformation and Oracle Database loading.
 
-## 8. Current Data Status
+## 8. Data Privacy and Usage
 
-**Status:** Data source identified; underlying datasets still need to be obtained and inspected.
+The project uses published agricultural statistics from NISR for educational purposes.
 
-The published NISR report is a reference source. It should not be treated as the raw dataset.
+Personal identifying information will not be included in the database or published in the repository. Data redistribution and licensing conditions will be checked before further distribution of source materials.
 
-Actual dataset names, file formats, record counts, variables and licensing conditions will be added after verification.
+## 9. Current Data Status
+
+**Status:** Source workbook obtained, and two processed workbooks uploaded to the repository.
+
+The cultivated-area and fertilizer datasets have been prepared from the NISR SAS 2025 annual tables. Further inspection, data-quality assessment, record-count verification and normalization are required before database implementation.
+
+The minimum requirement of 500 raw records has not yet been demonstrated by the 90-row cultivated-area dataset.
