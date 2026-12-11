@@ -37,7 +37,8 @@ The NISR publication provides agricultural statistics covering Rwanda's district
 
 - **Original workbook:** A record represents an observation or published statistic within an individual NISR table. Its meaning depends on the particular table.
 - **Cultivated-area dataset:** One row represents cultivated-area information for a particular district and agricultural season.
-- **Fertilizer dataset:** One row represents a fertilizer-related statistic from a particular source table. Its meaning depends on the indicator and measurement basis.
+- **Fertilizer dataset:** One row represents a fertilizer-related statistic from a particular source table. Its meaning depends on the indicator and measurement basis
+- **Crop-production dataset:** One row represents crop-production statistics for a particular district and crop category for Season A 2025. Production measurements are expressed in metric tones (MT).
 
 The record counts from different tables must be reported separately or clearly identified by source table. They must not automatically be interpreted as unique farms or independent observations.
 ## 3. Available Datasets
@@ -74,7 +75,19 @@ This workbook organizes fertilizer-related statistics, including:
 - Plots using different types of inorganic fertilizer.
 
 These tables represent different measures and observation levels. They must be interpreted separately rather than treated as identical observations.
+### 3.4 Processed Crop Production Dataset
 
+**File:** `crop_production_season_A_2025.xlsx`  
+**Location:** `data/processed/`  
+**Source table:** NISR SAS 2025 Table 24.
+
+This dataset contains Season A 2025 crop-production statistics for Rwanda's 30 districts.
+
+It includes production information for different crop categories, such as maize, sorghum, rice, wheat, cassava, sweet potatoes, Irish potatoes, bananas and beans.
+
+Production measurements are expressed in metric tonnes (MT).
+
+Each district record represents published aggregate crop-production statistics, not an individual farm or farmer.
 ## 4. Data Characteristics and Limitations
 
 The available NISR annual tables contain published aggregate statistics, mainly organized by district, agricultural season, crop category and fertilizer-related measures.
@@ -83,7 +96,18 @@ They are not farm-level microdata. Therefore, they cannot automatically provide 
 
 Some project variables, such as post-harvest losses, crop utilization and potential marketable supply, will only be included if suitable data can be obtained from documented sources.
 
-The 90 cultivated-area records alone do not satisfy the assignment's minimum requirement of 500 raw records. The record count and suitability of the complete source data must be assessed before claiming compliance.
+The selected datasets currently contain 529 table-level observations:
+
+| Dataset | Source tables | Observation rows |
+|---|---|---:|
+| Cultivated area | Tables 13–15 | 90 |
+| Fertilizer statistics | Tables 43–57 | 409 |
+| Crop production (Season A) | Table 24 | 30 |
+| **Total** | | **529** |
+
+These observations come from different NISR statistical tables and have different measurement levels. They must not be interpreted as 529 individual farms or as 529 homogeneous records.
+
+The 529 observations provide a preliminary count of selected data rows. Compliance with the assignment's minimum of 500 raw records must be confirmed against the lecturer's definition of a record and the original source data.
 
 ## 5. Preliminary Data Quality Observations
 
@@ -103,11 +127,13 @@ These issues will be documented and addressed during the data preparation and no
 ```text
 data/
 ├── README.md
+├── dataset_card.md
 ├── raw/
 │   └── SAS 2025_Annual Tables.xlsx
 └── processed/
     ├── combined_cultivated_area_seasons_A_B_C.xlsx
-    └── fertilizer_tables_SAS2025_combined.xlsx
+    ├── fertilizer_tables_SAS2025_combined.xlsx
+    └── crop_production_season_A_2025.xlsx
 ```
 
 The original workbook is retained in `raw/`, while prepared workbooks are stored in `processed/`.
@@ -133,8 +159,14 @@ Personal identifying information will not be included in the database or publish
 
 ## 9. Current Data Status
 
-**Status:** Source workbook obtained, and two processed workbooks uploaded to the repository.
+**Status:** Original source workbook obtained, and three processed datasets uploaded to the repository.
 
-The cultivated-area and fertilizer datasets have been prepared from the NISR SAS 2025 annual tables. Further inspection, data-quality assessment, record-count verification and normalization are required before database implementation.
+The prepared datasets currently include:
 
-The minimum requirement of 500 raw records has not yet been demonstrated by the 90-row cultivated-area dataset.
+- Cultivated-area statistics for Seasons A, B and C.
+- Fertilizer statistics from NISR Tables 43–57.
+- Season A 2025 crop-production statistics from NISR Table 24.
+
+The selected datasets contain 529 table-level observations in total. These are aggregate statistical observations from different source tables, not individual farm records.
+
+Further data-quality assessment, source-record verification, normalization and database design are required before Oracle Database implementation.
