@@ -229,4 +229,69 @@ Oracle. (2026). *Oracle APEX documentation: Visualizing and analyzing data.* htt
 - [Business Process Explanation](docs/business_process/business_process_explanation.pdf)
 - [Business Process Diagram (PDF)](docs/business_process/business_process_diagram.pdf)
 
-**Project status:** Phase 0 — Research, data source identification and project proposal.
+## Phase III – Database (PDB) Creation
+
+### 1. Overview
+
+Phase III involved creating and configuring the Oracle Pluggable Database (PDB) for the Rwanda Crop Production and Market Intelligence System.
+
+**Database environment:**
+- DBMS: Oracle AI Database 26ai Free
+- PDB Name: `B_20251SEN203_CHRISTEVA_RCI_DB`
+- Administrator: `CHRISTEVA_ADMIN`
+- PDB Status: NORMAL (READ WRITE)
+
+### 2. Database Administrator
+
+A dedicated PDB administrator was configured with the DBA role.
+
+The administrator's storage settings were configured as follows:
+- Default tablespace: `RCI_DATA`
+- Temporary tablespace: `RCI_TEMP`
+- Unlimited quota on `RCI_DATA` and `RCI_IDX`
+
+### 3. Tablespace Configuration
+
+Three tablespaces were created for database storage.
+
+| Tablespace | Initial Size | Maximum Size | Autoextend |
+|---|---:|---:|---|
+| RCI_DATA | 100 MB | 1 GB | YES |
+| RCI_IDX | 50 MB | 500 MB | YES |
+| RCI_TEMP | 50 MB | 500 MB | YES |
+
+### 4. Archive Logging
+
+The database archive logging mode was checked.
+
+- Database: `FREE`
+- Current mode: `NOARCHIVELOG`
+
+Archive logging is configured at the Container Database (CDB) level rather than independently for each PDB.
+
+### 5. SQL Setup Scripts
+
+The SQL scripts used for Phase III are available in [database/setup/](database/setup/)
+
+- `01_create_pdb.sql` – PDB creation and configuration.
+- `02_create_user.sql` – Administrator and privileges.
+- `03_tablespaces.sql` – Tablespace creation and storage settings.
+- `04_archive_log.sql` – Archive logging information.
+- `05_verify.sql` – Database configuration verification.
+
+### 6. Screenshots and Evidence
+
+Screenshots documenting Phase III implementation and verification are available in [docs/screenshots/](docs/screenshots/)
+
+The evidence includes:
+- PDB creation and status.
+- Administrator account and privileges.
+- Tablespace creation and verification.
+- Tablespace sizes and autoextend settings.
+- Administrator storage quotas.
+- Archive logging mode.
+- PDB information from SQL Developer DBA panel.
+
+**Phase III Status:** Database PDB creation, administrator configuration, tablespace setup and verification completed.
+**Project status:** Phase III completed. Phases IV–VII remain in progress.
+
